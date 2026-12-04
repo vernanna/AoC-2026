@@ -8,6 +8,15 @@ public static class Input
     {
         return File.ReadAllLines("input.txt");
     }
+    
+    public static Grid<T> ReadGrid<T>(Func<char, T> parse)
+    {
+        var values = ReadAllLines()
+            .Select(line => line.ToCharArray())
+            .Select(partsPerLine => partsPerLine.Select(parse));
+        
+        return new Grid<T>(values);
+    }
 
     public static Grid<T> ReadGrid<T>(string separator, Func<string, T> parse)
     {
